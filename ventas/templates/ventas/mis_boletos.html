@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis boletos - CinePop</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0d0d0f;
+            color: white;
+        }
+
+        .navbar {
+            background-color: black;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-right span {
+            font-size: 16px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            border: 1px solid #2d8cff;
+            color: #2d8cff;
+            background: transparent;
+        }
+
+        .btn-danger {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 40px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: #1a1a1d;
+            border-left: 4px solid #2d8cff;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .boletos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .boleto-card {
+            background-color: #1a1a1d;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            padding: 20px;
+        }
+
+        .boleto-card h2 {
+            margin-top: 0;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .boleto-card p {
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .estado-activa {
+            color: #7CFC00;
+            font-weight: bold;
+        }
+
+        .estado-cancelada {
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+
+        .cancel-form {
+            margin-top: 16px;
+        }
+
+        .cancel-btn {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 40px;
+            color: #ccc;
+        }
+        .btn-ticket {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #2d8cff;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-ticket:hover {
+    background-color: #1a6ed8;
+}
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">🎬 CinePop</div>
+        <div class="nav-right">
+            <span>Bienvenido, {{ user.username }}</span>
+            <a href="/" class="btn btn-outline">Cartelera</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Mis boletos</h1>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if compras %}
+            <div class="boletos-grid">
+                {% for compra in compras %}
+                    <div class="boleto-card">
+                        <h2>{{ compra.funcion.pelicula.titulo }}</h2>
+                        <p><strong>Sala:</strong> {{ compra.funcion.sala.nombre }}</p>
+                        <p><strong>Fecha:</strong> {{ compra.funcion.fecha }}</p>
+                        <p><strong>Hora:</strong> {{ compra.funcion.hora }}</p>
+                        <p><strong>Cantidad:</strong> {{ compra.cantidad }}</p>
+{% if compra.estado != 'cancelada' %}
+    <a href="{% url 'ver_ticket' compra.id %}" class="btn-ticket">
+        Ver ticket
+    </a>
+{% endif %}
+                        {% if compra.expirada %}
+    <p><strong>Estado:</strong> <span style="color: orange;">Expirada</span></p>
+
+{% elif compra.estado == 'activa' %}
+    <p><strong>Estado:</strong> <span class="estado-activa">Activa</span></p>
+
+    <form action="{% url 'cancelar_compra' compra.id %}" method="post" class="cancel-form">
+        {% csrf_token %}
+        <button type="submit" class="cancel-btn">Cancelar compra</button>
+    </form>
+
+{% else %}
+    <p><strong>Estado:</strong> <span class="estado-cancelada">Cancelada</span></p>
+{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No tienes boletos comprados.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
+</html>

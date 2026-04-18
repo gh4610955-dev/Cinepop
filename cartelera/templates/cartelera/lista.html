@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePop</title>
+
+    <style>
+        body {
+            background: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background: black;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+       .card {
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    background: #000;
+}
+
+        .card img:hover {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .btn {
+            display: block;
+            background: #2563eb;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            color: white;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .btn-outline {
+            border: 1px solid #60a5fa;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        .no-funcion {
+            color: red;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .card img {
+                height: 220px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🎬 CinePop</h2>
+
+    <div>
+        {% if user.is_authenticated %}
+            Bienvenido, {{ user.username }}
+
+            <a href="/ventas/mis-boletos/" class="btn-outline">Mis boletos</a>
+
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger" style="display:inline-block; margin-top:0;">Cerrar sesión</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="container">
+
+    <h1 style="text-align:center;">Cartelera del Cine</h1>
+
+    <div class="grid">
+        {% for pelicula in peliculas %}
+            <div class="card">
+
+                {% if pelicula.funciones_sala.all %}
+                    {% with funcion=pelicula.funciones_sala.all.0 %}
+                        <a href="{% url 'comprar_boleto' funcion.id %}">
+                            <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
+                        </a>
+                    {% endwith %}
+                {% else %}
+                    <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
+                {% endif %}
+
+                <div class="card-content">
+                    {% if not pelicula.funciones_sala.all %}
+                        <p class="no-funcion">No hay funciones disponibles</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

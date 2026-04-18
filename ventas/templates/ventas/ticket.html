@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket - CinePop</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0d0d0f;
+            color: white;
+        }
+
+        .navbar {
+            background-color: black;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            border: 1px solid #2d8cff;
+            color: #2d8cff;
+            background: transparent;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 46px;
+            margin: 40px 0 25px;
+        }
+
+        .ticket-container {
+            max-width: 700px;
+            margin: 0 auto 50px;
+            background-color: #1a1a1d;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        }
+
+        .ticket-header {
+            background: linear-gradient(135deg, #2d8cff, #0b4ea2);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .ticket-header h2 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .ticket-body {
+            padding: 30px;
+        }
+
+        .ticket-body p {
+            font-size: 20px;
+            margin: 14px 0;
+        }
+
+        .folio {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #111827;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 16px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #2d8cff;
+            color: white;
+        }
+
+        .btn-secondary {
+            border: 1px solid #2d8cff;
+            color: #2d8cff;
+            background: transparent;
+        }
+
+        .btn-print {
+            background-color: #22c55e;
+            color: white;
+        }
+
+        @media print {
+            .navbar,
+            .ticket-actions {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .ticket-container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .ticket-header {
+                background: #ddd;
+                color: black;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .page-title {
+                font-size: 32px;
+            }
+
+            .ticket-body p {
+                font-size: 18px;
+            }
+
+            .ticket-header h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">🎬 CinePop</div>
+        <div class="nav-right">
+            <a href="/">Cartelera</a>
+        </div>
+    </div>
+
+    <h1 class="page-title">Tu ticket</h1>
+
+    <div class="ticket-container">
+        <div class="ticket-header">
+            <h2>Compra confirmada</h2>
+        </div>
+
+        <div class="ticket-body">
+            <p><strong>Película:</strong> {{ compra.funcion.pelicula.titulo }}</p>
+            <p><strong>Sala:</strong> {{ compra.funcion.sala.nombre }}</p>
+            <p><strong>Fecha:</strong> {{ compra.funcion.fecha }}</p>
+            <p><strong>Hora:</strong> {{ compra.funcion.hora }}</p>
+            <p><strong>Cantidad:</strong> {{ compra.cantidad }}</p>
+            <p><strong>Precio por boleto:</strong> ${{ compra.funcion.precio }}</p>
+           <p><strong>Total:</strong> ${{ total }}</p>
+            <p><strong>Estado:</strong> {{ compra.estado }}</p>
+            <p><strong>Cliente:</strong> {{ request.user.username }}</p>
+
+            <div class="folio">
+                Folio: CP-{{ compra.id }}
+            </div>
+
+            <div class="ticket-actions">
+                <a href="{% url 'mis_boletos' %}" class="btn btn-primary">Ver mis boletos</a>
+                <a href="/" class="btn btn-secondary">Volver a cartelera</a>
+                <button onclick="window.print()" class="btn btn-print">Imprimir ticket</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

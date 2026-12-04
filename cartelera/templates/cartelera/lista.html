@@ -1,153 +1,721 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>CinePop</title>
 
-    <style>
-        body {
-            background: #121212;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-        }
-
-        header {
-            background: black;
-            padding: 15px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        a {
-            color: #60a5fa;
-            text-decoration: none;
-        }
-
-        .container {
-            padding: 30px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-       .card {
-    background: #1e1e1e;
-    border-radius: 12px;
-    overflow: hidden;
-    padding: 10px;
-}
-
-.card img {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: contain;
-    background: #000;
-}
-
-        .card img:hover {
-            transform: scale(1.05);
-        }
-
-        .card-content {
-            padding: 15px;
-        }
-
-        .btn {
-            display: block;
-            background: #2563eb;
-            padding: 10px;
-            text-align: center;
-            border-radius: 5px;
-            color: white;
-            margin-top: 10px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-danger {
-            background: #dc2626;
-        }
-
-        .btn-outline {
-            border: 1px solid #60a5fa;
-            padding: 8px 12px;
-            border-radius: 5px;
-            margin-left: 10px;
-        }
-
-        .no-funcion {
-            color: red;
-            margin: 0;
-            font-weight: bold;
-        }
-
-        @media (max-width: 768px) {
-            .card img {
-                height: 220px;
-            }
-
-            .container {
-                padding: 20px;
-            }
-        }
-    </style>
+    <link rel="stylesheet"
+          href="{% static 'cartelera/css/style.css' %}">
 </head>
+
 <body>
 
-<header>
-    <h2>🎬 CinePop</h2>
+<a class="skip" href="#contenido">
+    Saltar al contenido
+</a>
 
-    <div>
-        {% if user.is_authenticated %}
-            Bienvenido, {{ user.username }}
 
-            <a href="/ventas/mis-boletos/" class="btn-outline">Mis boletos</a>
+<header id="inicio">
 
-            <form action="{% url 'logout' %}" method="post" style="display:inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger" style="display:inline-block; margin-top:0;">Cerrar sesión</button>
-            </form>
-        {% else %}
-            <a href="{% url 'login' %}">Iniciar sesión</a>
-        {% endif %}
+    <div class="top">
+        Cartelera, salas y boletos en un solo lugar
+    </div>
+
+    <div class="nav wrap">
+
+        <a class="brand"
+           href="#inicio">
+            <span class="brand-mark">▶</span>
+            Cine<span>Pop</span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#estrenos">Estrenos</a>
+            <a href="#cartelera">Cartelera</a>
+            <a href="#quienes-somos">Quiénes somos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <a class="button button-small"
+               href="{% url 'mis_boletos' %}">
+                Mis boletos
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <span>{{ user.username }}</span>
+
+                <form action="{% url 'logout' %}"
+                      method="post">
+                    {% csrf_token %}
+                    <button class="button button-small"
+                            type="submit">
+                        Salir
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a class="button button-small"
+                   href="{% url 'login' %}">
+                    Iniciar sesión
+                </a>
+
+            {% endif %}
+
+        </div>
+
     </div>
 </header>
 
-<div class="container">
 
-    <h1 style="text-align:center;">Cartelera del Cine</h1>
+<main id="contenido">
 
-    <div class="grid">
-        {% for pelicula in peliculas %}
-            <div class="card">
+    
+    <section
+    class="hero"
+    data-imagen1="{% static 'cartelera/img/auditorio.jpg' %}"
+    data-imagen2="{% static 'cartelera/img/vestibulo.jpg' %}"
+    data-imagen3="{% static 'cartelera/img/banner.jpg' %}"
+>
 
-                {% if pelicula.funciones_sala.all %}
-                    {% with funcion=pelicula.funciones_sala.all.0 %}
-                        <a href="{% url 'comprar_boleto' funcion.id %}">
-                            <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
-                        </a>
-                    {% endwith %}
-                {% else %}
-                    <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
-                {% endif %}
+        <div class="wrap hero-content">
 
-                <div class="card-content">
-                    {% if not pelicula.funciones_sala.all %}
-                        <p class="no-funcion">No hay funciones disponibles</p>
+            <h1>
+                El cine<br>
+                empieza aquí.
+            </h1>
+
+            <p>
+                Consulta la cartelera, conoce nuestras
+                salas y compra tus boletos en CinePop.
+            </p>
+
+            <a class="button" href="#cartelera">
+                Explorar películas
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- FUNCIONES PRINCIPALES -->
+    <section class="features">
+
+        <div class="wrap three">
+
+            <article>
+                <span class="icon">▤</span>
+                <div>
+                    <h2>Cartelera</h2>
+                    <p>Películas y funciones</p>
+                </div>
+            </article>
+
+            <article>
+                <span class="icon">▦</span>
+                <div>
+                    <h2>Salas</h2>
+                    <p>Espacios de proyección</p>
+                </div>
+            </article>
+
+            <article>
+                <span class="icon">▱</span>
+                <div>
+                    <h2>Boletos</h2>
+                    <p>Compra tus entradas</p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- BUSCADOR DE PELICULAS -->
+    <section class="wrap section" id="buscar">
+
+        <h2>Encuentra tu película</h2>
+
+        <p class="movie-intro">
+            Busca por nombre, sala o clasificación.
+        </p>
+
+        <form method="GET" class="movie-filters">
+
+            <input
+                type="search"
+                name="nombre"
+                placeholder="Buscar película..."
+                value="{{ nombre }}"
+                aria-label="Buscar película"
+            >
+
+            <select name="sala"
+                    aria-label="Seleccionar sala">
+
+                <option value="">Todas las salas</option>
+
+                {% for sala in salas %}
+                    <option value="{{ sala.id }}"
+                        {% if sala_seleccionada == sala.id %}
+                            selected
+                        {% endif %}>
+                        {{ sala.nombre }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <select name="clasificacion"
+                    aria-label="Seleccionar clasificación">
+
+                <option value="">
+                    Todas las clasificaciones
+                </option>
+
+                {% for tipo in clasificaciones %}
+                    <option value="{{ tipo }}"
+                        {% if clasificacion == tipo %}
+                            selected
+                        {% endif %}>
+                        {{ tipo }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="button">
+                Buscar
+            </button>
+
+            <a class="button button-secondary"
+               href="{% url 'lista_peliculas' %}">
+                Limpiar
+            </a>
+
+        </form>
+
+    </section>
+
+
+    <!-- ESTRENOS -->
+    <section class="wrap section movie-section"
+             id="estrenos">
+
+        <h2>Estrenos</h2>
+
+        <p class="movie-intro">
+            Descubre las películas que llegan a CinePop.
+        </p>
+
+        <div class="movie-grid">
+
+            {% for pelicula in estrenos %}
+
+                <article class="movie-card">
+
+                    {% if pelicula.imagen %}
+                        <img
+                            src="{{ pelicula.imagen.url }}"
+                            alt="Póster de {{ pelicula.titulo }}"
+                            loading="lazy">
+                    {% else %}
+                        <div class="movie-placeholder">
+                            🎬 Sin póster
+                        </div>
                     {% endif %}
+
+                    <div class="movie-info">
+
+                        <h3>{{ pelicula.titulo }}</h3>
+
+                        <p>
+                            Clasificación:
+                            {{ pelicula.clasificacion }}
+                        </p>
+
+                        <p>
+                            Duración:
+                            {{ pelicula.duracion }} minutos
+                        </p>
+
+                        {% for funcion in pelicula.funciones_filtradas %}
+
+                            <div class="movie-showtime">
+
+                                <p>
+                                    <strong>Sala:</strong>
+                                    {{ funcion.sala.nombre }}
+                                </p>
+
+                                <p>
+                                    <strong>Fecha:</strong>
+                                    {{ funcion.fecha|date:"d/m/Y" }}
+                                </p>
+
+                                <p>
+                                    <strong>Hora:</strong>
+                                    {{ funcion.hora|time:"H:i" }}
+                                </p>
+
+                                <p>
+                                    <strong>Precio:</strong>
+                                    ${{ funcion.precio }}
+                                </p>
+
+                                <a class="button movie-buy"
+                                   href="{% url 'comprar_boleto' funcion.id %}">
+                                    Comprar boleto
+                                </a>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p class="movie-unavailable">
+                                Próximamente
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    No hay estrenos disponibles.
+                </p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+
+    <!-- CARTELERA -->
+    <section class="wrap section movie-section"
+             id="cartelera">
+
+        <h2>Cartelera</h2>
+
+        <p class="movie-intro">
+            Explora las películas y consulta sus horarios.
+        </p>
+
+        <div class="movie-grid">
+
+            {% for pelicula in en_cartelera %}
+
+                <article class="movie-card">
+
+                    {% if pelicula.imagen %}
+                        <img
+                            src="{{ pelicula.imagen.url }}"
+                            alt="Póster de {{ pelicula.titulo }}"
+                            loading="lazy">
+                    {% else %}
+                        <div class="movie-placeholder">
+                            🎬 Sin póster
+                        </div>
+                    {% endif %}
+
+                    <div class="movie-info">
+
+                        <h3>{{ pelicula.titulo }}</h3>
+
+                        <p>
+                            Clasificación:
+                            {{ pelicula.clasificacion }}
+                        </p>
+
+                        <p>
+                            Duración:
+                            {{ pelicula.duracion }} minutos
+                        </p>
+
+                        {% for funcion in pelicula.funciones_filtradas %}
+
+                            <div class="movie-showtime">
+
+                                <p>
+                                    <strong>Sala:</strong>
+                                    {{ funcion.sala.nombre }}
+                                </p>
+
+                                <p>
+                                    <strong>Fecha:</strong>
+                                    {{ funcion.fecha|date:"d/m/Y" }}
+                                </p>
+
+                                <p>
+                                    <strong>Hora:</strong>
+                                    {{ funcion.hora|time:"H:i" }}
+                                </p>
+
+                                <p>
+                                    <strong>Precio:</strong>
+                                    ${{ funcion.precio }}
+                                </p>
+
+                                <a class="button movie-buy"
+                                   href="{% url 'comprar_boleto' funcion.id %}">
+                                    Comprar boleto
+                                </a>
+
+                            </div>
+
+                        {% empty %}
+
+                            <p class="movie-unavailable">
+                                Sin funciones disponibles
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    No hay películas en cartelera.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPLORA CINEPOP -->
+    <section class="wrap section" id="explora">
+
+        <h2>Explora CinePop</h2>
+
+        <div class="three">
+
+            <article class="category">
+
+                <img src="{% static 'cartelera/img/cartelera.jpg' %}"
+                     alt="Cartelera de cine"
+                     loading="lazy">
+
+                <h3>Cartelera</h3>
+
+                <p>
+                    Encuentra películas y consulta
+                    la programación de funciones.
+                </p>
+
+            </article>
+
+            <article class="category">
+
+                <img src="{% static 'cartelera/img/salas.jpg' %}"
+                     alt="Salas de cine"
+                     loading="lazy">
+
+                <h3>Salas</h3>
+
+                <p>
+                    Explora los espacios de
+                    proyección de CinePop.
+                </p>
+
+            </article>
+
+            <article class="category">
+
+                <img src="{% static 'cartelera/img/boletos.jpg' %}"
+                     alt="Boletos de cine"
+                     loading="lazy">
+
+                <h3>Ventas</h3>
+
+                <p>
+                    Compra boletos y consulta
+                    tus entradas.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICIOS DIGITALES -->
+    <section class="wrap section systems" id="sistemas">
+
+        <h2>Servicios digitales de CinePop</h2>
+
+        <div class="four">
+
+            <article class="card">
+
+                <img src="{% static 'cartelera/img/proyector.jpg' %}"
+                     alt="Proyector de cine"
+                     loading="lazy">
+
+                <h3>Plataforma CinePop</h3>
+
+                <p>
+                    Cartelera, salas y boletos
+                    en una sola plataforma.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <img src="{% static 'cartelera/img/palomitas.jpg' %}"
+                     alt="Palomitas de cine"
+                     loading="lazy">
+
+                <h3>Información y servicios</h3>
+
+                <p>
+                    Consulta nuestras películas
+                    y horarios disponibles.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <img src="{% static 'cartelera/img/compra.jpg' %}"
+                     alt="Compra de boletos"
+                     loading="lazy">
+
+                <h3>Tienda virtual</h3>
+
+                <p>
+                    Accede a la compra de boletos
+                    para las funciones.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <img src="{% static 'cartelera/img/crm.jpg' %}"
+                     alt="Atención al cliente"
+                     loading="lazy">
+
+                <h3>Atención al cliente</h3>
+
+                <p>
+                    Seguimiento de pedidos
+                    y atención a clientes.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUIENES SOMOS -->
+    <section class="about" id="quienes-somos">
+
+        <div class="wrap about-content">
+
+            <div class="about-intro">
+
+                <div>
+
+                    <h2>Quiénes somos</h2>
+
+                    <p>
+                        CinePop es una plataforma digital
+                        que reúne películas, funciones
+                        y salas con un sistema de venta
+                        de boletos.
+
+                        Nuestro objetivo es facilitar
+                        la experiencia cinematográfica
+                        de nuestros usuarios.
+                    </p>
+
                 </div>
 
+                <img
+                    src="{% static 'cartelera/img/auditorio.jpg' %}"
+                    alt="Sala de cine"
+                    loading="lazy">
+
             </div>
-        {% endfor %}
+
+            <div class="values">
+
+                <article>
+
+                    <h3>Misión</h3>
+
+                    <p>
+                        Proporcionar una plataforma
+                        accesible, intuitiva y confiable
+                        que facilite la consulta de
+                        películas, funciones y la compra
+                        de boletos.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <h3>Visión</h3>
+
+                    <p>
+                        Consolidar CinePop como una
+                        plataforma digital de referencia
+                        en servicios cinematográficos,
+                        reconocida por su facilidad
+                        de uso e innovación.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMOCION -->
+    <section class="promo">
+
+        <div class="wrap promo-content">
+
+            <div>
+
+                <h2>Entra a CinePop</h2>
+
+                <p>
+                    Encuentra tu película favorita
+                    y compra tus boletos.
+                </p>
+
+            </div>
+
+            <a class="button" href="#cartelera">
+                Ver cartelera
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PIE DE PAGINA -->
+<footer id="contacto">
+
+    <div class="wrap footer">
+
+        <div class="footer-brand">
+
+            <a class="brand" href="#inicio">
+                Cine<span>Pop</span>
+            </a>
+
+            <p>
+                Cartelera, salas y venta de boletos.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h2>Explora</h2>
+
+            <ul>
+                <li><a href="#estrenos">Estrenos</a></li>
+                <li><a href="#cartelera">Cartelera</a></li>
+                <li><a href="#quienes-somos">Quiénes somos</a></li>
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h2>Contacto</h2>
+
+            <p>
+                Información de contacto
+                pendiente de publicación.
+            </p>
+
+        </div>
+
+        <div class="footer-help" id="ayuda">
+
+            <h2>Preguntas frecuentes</h2>
+
+            <details>
+                <summary>¿Dónde consulto la cartelera?</summary>
+                <p>
+                    En la sección Cartelera
+                    de esta página.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Cómo compro boletos?</summary>
+                <p>
+                    Selecciona una función y
+                    presiona Comprar boleto.
+                </p>
+            </details>
+
+        </div>
+
+        <div class="footer-legal" id="legales">
+
+            <h2>Legales y políticas</h2>
+
+            <details>
+                <summary>Aviso de privacidad</summary>
+                <p>Pendiente de publicación.</p>
+            </details>
+
+            <details>
+                <summary>Términos y condiciones</summary>
+                <p>Pendientes de publicación.</p>
+            </details>
+
+            <details>
+                <summary>Cambios y cancelaciones</summary>
+                <p>Política pendiente de publicación.</p>
+            </details>
+
+        </div>
+
+        <div class="footer-bottom">
+            <small>© CinePop</small>
+            <a href="#inicio">Volver al inicio</a>
+        </div>
+
     </div>
 
-</div>
-
+</footer>
+<script src="{% static 'cartelera/js/hero.js' %}?v=3"></script>
 </body>
 </html>

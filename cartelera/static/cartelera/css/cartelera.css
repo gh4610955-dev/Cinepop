@@ -1,0 +1,414 @@
+
+/* ==================================
+   CINEPOP - ESTILOS GENERALES
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* ==================================
+   ENCABEZADO
+================================== */
+
+.encabezado {
+    width: 100%;
+    background-color: #080808;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.menu-usuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.menu-usuario form {
+    margin: 0;
+}
+
+
+/* ==================================
+   BOTONES
+================================== */
+
+.btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid #3b82f6;
+    border-radius: 7px;
+    color: #93c5fd;
+    padding: 10px 15px;
+}
+
+.btn-outline:hover {
+    background-color: #1e3a5f;
+}
+
+.btn-limpiar {
+    background-color: #374151;
+}
+
+.btn-limpiar:hover {
+    background-color: #4b5563;
+}
+
+
+/* ==================================
+   CONTENEDOR PRINCIPAL
+================================== */
+
+.container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+.titulo-principal {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #a8b0c1;
+    margin-bottom: 30px;
+}
+
+
+/* ==================================
+   BUSCADOR Y FILTROS
+================================== */
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.filtros input,
+.filtros select {
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #252525;
+    color: white;
+    font-size: 14px;
+    min-height: 44px;
+}
+
+.filtros input {
+    min-width: 240px;
+}
+
+.filtros select {
+    min-width: 170px;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 1px;
+}
+
+
+/* ==================================
+   SECCIONES ESTRENOS Y CARTELERA
+================================== */
+
+.cinepop-secciones {
+    width: 100%;
+    display: block;
+}
+
+.seccion-peliculas {
+    display: block;
+    width: 100%;
+    margin-bottom: 60px;
+}
+
+.seccion-peliculas h2 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.descripcion-seccion {
+    color: #a8b0c1;
+    margin-bottom: 25px;
+}
+
+
+/* ==================================
+   CUADRICULA DE PELICULAS
+================================== */
+
+.cinepop-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(220px, 1fr)
+    );
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* ==================================
+   TARJETAS DE PELICULAS
+================================== */
+
+.cinepop-grid .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+
+    background-color: #202020;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.cinepop-grid .card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+}
+
+
+/* ==================================
+   IMAGENES Y POSTERS
+================================== */
+
+.cinepop-grid .poster {
+    display: block;
+    width: 100%;
+    height: 330px;
+    max-width: 100%;
+    object-fit: contain;
+    background-color: #080808;
+}
+
+.sin-imagen {
+    width: 100%;
+    height: 330px;
+    background-color: #303030;
+    color: #aaaaaa;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ==================================
+   CONTENIDO DE LAS TARJETAS
+================================== */
+
+.cinepop-grid .card-content {
+    padding: 16px;
+}
+
+.card-content h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.clasificacion {
+    font-size: 14px;
+    color: #93c5fd;
+    margin-bottom: 15px;
+}
+
+
+/* ==================================
+   FUNCIONES, SALAS Y HORARIOS
+================================== */
+
+.datos-funcion {
+    background-color: #292929;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+.datos-funcion p {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #e5e7eb;
+}
+
+.btn-comprar {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.no-funcion {
+    color: #f87171;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.mensaje-vacio {
+    grid-column: 1 / -1;
+    padding: 25px;
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    color: #aaaaaa;
+}
+
+
+/* ==================================
+   PIE DE PAGINA
+================================== */
+
+.pie-pagina {
+    background-color: #080808;
+    color: #a8b0c1;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+
+/* ==================================
+   DISEÑO RESPONSIVO - TABLET
+================================== */
+
+@media (max-width: 768px) {
+
+    .encabezado {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .menu-usuario {
+        justify-content: center;
+    }
+
+    .titulo-principal {
+        font-size: 28px;
+    }
+
+    .cinepop-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+        gap: 15px;
+    }
+
+    .cinepop-grid .poster,
+    .sin-imagen {
+        height: 260px;
+    }
+
+    .cinepop-grid .card-content {
+        padding: 12px;
+    }
+
+    .card-content h3 {
+        font-size: 17px;
+    }
+}
+
+
+/* ==================================
+   DISEÑO RESPONSIVO - CELULAR
+================================== */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .filtros input,
+    .filtros select,
+    .filtros .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cinepop-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cinepop-grid .poster,
+    .sin-imagen {
+        height: 340px;
+    }
+
+    .seccion-peliculas h2 {
+        font-size: 25px;
+    }
+}

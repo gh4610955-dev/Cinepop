@@ -177,11 +177,44 @@
             <p><strong>Precio por boleto:</strong> ${{ compra.funcion.precio }}</p>
            <p><strong>Total:</strong> ${{ total }}</p>
             <p><strong>Estado:</strong> {{ compra.estado }}</p>
-            <p><strong>Cliente:</strong> {{ request.user.username }}</p>
+           <p>
+    <strong>Cliente:</strong>
+    {% if compra.usuario %}
+        {{ compra.usuario.username }}
+    {% else %}
+        Invitado
+    {% endif %}
+</p>
 
             <div class="folio">
-                Folio: CP-{{ compra.id }}
-            </div>
+    Folio: CP-{{ compra.id }}
+</div>
+
+{% if codigo_vigente %}
+    <div style="
+        background: white;
+        color: black;
+        padding: 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin: 20px 0;
+    ">
+        <h3>Codigo de barras</h3>
+
+        <img
+            src="{% url 'codigo_barras' compra.id %}"
+            alt="Codigo de barras"
+            style="width: 100%; max-width: 400px;"
+        >
+
+        <p style="font-size: 12px; overflow-wrap: anywhere;">
+            {{ compra.codigo }}
+        </p>
+    </div>
+{% else %}
+    <p>Este boleto esta cancelado o vencido.</p>
+{% endif %}
+
 
             <div class="ticket-actions">
                 <a href="{% url 'mis_boletos' %}" class="btn btn-primary">Ver mis boletos</a>

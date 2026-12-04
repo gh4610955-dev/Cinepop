@@ -156,7 +156,11 @@
     <div class="navbar">
         <div class="logo">🎬 CinePop</div>
         <div class="nav-right">
-            <span>Bienvenido, {{ user.username }}</span>
+           {% if user.is_authenticated %}
+    <span>Bienvenido, {{ user.username }}</span>
+{% else %}
+    <span>Bienvenido, invitado</span>
+{% endif %}
             <a href="/" class="btn btn-outline">Cartelera</a>
         </div>
     </div>
@@ -181,6 +185,28 @@
                         <p><strong>Fecha:</strong> {{ compra.funcion.fecha }}</p>
                         <p><strong>Hora:</strong> {{ compra.funcion.hora }}</p>
                         <p><strong>Cantidad:</strong> {{ compra.cantidad }}</p>
+
+{% if compra.estado == 'activa' and not compra.expirada %}
+    <div style="
+        background: white;
+        color: black;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 15px 0;
+        text-align: center;
+    ">
+        <img
+            src="{% url 'codigo_barras' compra.id %}"
+            alt="Codigo de barras"
+            style="width: 100%; max-width: 320px;"
+        >
+
+        <p style="font-size: 12px; overflow-wrap: anywhere;">
+            {{ compra.codigo }}
+        </p>
+    </div>
+{% endif %}
+
 {% if compra.estado != 'cancelada' %}
     <a href="{% url 'ver_ticket' compra.id %}" class="btn-ticket">
         Ver ticket
